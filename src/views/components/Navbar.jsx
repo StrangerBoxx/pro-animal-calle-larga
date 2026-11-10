@@ -9,6 +9,24 @@ const SECTIONS = [
   { id: 'nosotros', label: 'Nosotros' },
 ];
 
+// Sube al inicio con una animación rápida (ease-out). Respeta "reducir movimiento" del sistema.
+const scrollToTop = (duracion = 500) => {
+  const inicio = window.scrollY;
+  if (inicio === 0) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.scrollTo(0, 0);
+    return;
+  }
+  const t0 = performance.now();
+  const paso = (ahora) => {
+    const p = Math.min((ahora - t0) / duracion, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    window.scrollTo(0, inicio * (1 - ease));
+    if (p < 1) requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+};
+
 const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -20,23 +38,23 @@ const Navbar = () => {
 
   // "Espía" el scroll para saber en qué sección estamos
   useEffect(() => {
+    // La sección activa es la última cuyo inicio ya pasó bajo el menú.
+    // Así las secciones intermedias (ej. "Ya encontraron hogar") cuentan como la anterior.
     const handleScrollSpy = () => {
-      // Ajuste para la altura del navbar (para que detecte un poco antes de llegar)
-      const scrollPosition = window.scrollY + 150;
+      const linea = window.scrollY + 150;
+      const alFinal = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
 
+      let actual = 'home';
       for (const sectionId of [...SECTIONS.map((s) => s.id), 'contact']) {
+        if (sectionId === 'home') continue;
         const element = document.getElementById(sectionId);
-        if (
-          element &&
-          scrollPosition >= element.offsetTop &&
-          scrollPosition < element.offsetTop + element.offsetHeight
-        ) {
-          setActiveSection(sectionId);
-        }
+        if (element && element.getBoundingClientRect().top + window.scrollY <= linea) actual = sectionId;
       }
+      setActiveSection(alFinal ? 'contact' : actual);
     };
 
-    window.addEventListener('scroll', handleScrollSpy);
+    handleScrollSpy();
+    window.addEventListener('scroll', handleScrollSpy, { passive: true });
     return () => window.removeEventListener('scroll', handleScrollSpy);
   }, []);
 
@@ -77,7 +95,7 @@ const Navbar = () => {
         {/* LOGO */}
         <Link
           to="/"
-          onClick={() => { setMenuOpen(false); window.scrollTo(0, 0); }}
+          onClick={() => { setMenuOpen(false); scrollToTop(); }}
           aria-label="Agrupación Pro Animal Calle Larga - Inicio"
           className="cursor-pointer"
         >

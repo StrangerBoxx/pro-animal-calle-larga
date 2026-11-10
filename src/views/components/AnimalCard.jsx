@@ -1,5 +1,5 @@
 import { PawPrint, Images } from 'lucide-react';
-import { animalTags, fotosDe } from '../../models/animal';
+import { animalTags, fotosDe, estaReservado } from '../../models/animal';
 
 // Una foto, o un ícono si no hay
 export const AnimalPhoto = ({ src, alt, className = '' }) =>
@@ -23,6 +23,11 @@ const AnimalCard = ({ animal, onClick }) => {
     >
       <div className="relative h-64 w-full overflow-hidden">
         <AnimalPhoto src={fotos[0]} alt={animal.nombre} className="hover:scale-105 transition-transform duration-500" />
+        {estaReservado(animal) && (
+          <span className="absolute top-3 left-3 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+            Reservado
+          </span>
+        )}
         {fotos.length > 1 && (
           <span className="absolute bottom-3 right-3 flex items-center gap-1 bg-black/60 text-white text-xs font-semibold px-2 py-1 rounded-full">
             <Images size={14} /> {fotos.length}

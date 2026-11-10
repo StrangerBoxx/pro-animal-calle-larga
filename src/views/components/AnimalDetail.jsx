@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { X, Check, Heart } from 'lucide-react';
-import { animalTags, saludDe, fotosDe, estaDisponible } from '../../models/animal';
+import { X, Check, Heart, Clock } from 'lucide-react';
+import { animalTags, saludDe, fotosDe, estaDisponible, estaReservado, oa, loLa } from '../../models/animal';
 import PhotoGallery from './PhotoGallery';
 import WhatsAppButton from './WhatsAppButton';
 import ShareButton from './ShareButton';
@@ -70,10 +70,25 @@ const AnimalDetail = ({ animal, onClose }) => {
             </ul>
           )}
 
-          {disponible ? (
+          {estaReservado(animal) ? (
+            <div className="space-y-3">
+              <p className="flex items-start gap-2 bg-amber-50 text-amber-800 rounded-lg p-4">
+                <Clock size={20} className="shrink-0 mt-0.5" />
+                <span>
+                  <strong>{animal.nombre} está reservad{oa(animal)}:</strong> ya hay una familia en proceso de adoptar{loLa(animal)}. ¡Revisa a
+                  los demás animalitos que buscan hogar!
+                </span>
+              </p>
+              <ShareButton
+                className="w-full"
+                titulo={`${animal.nombre} busca hogar`}
+                texto={`${animal.nombre} busca un hogar en Calle Larga. ¡Ayúdanos a compartir!`}
+              />
+            </div>
+          ) : disponible ? (
             <div className="flex flex-col sm:flex-row gap-3">
               <WhatsAppButton
-                mensaje={`Hola! Vi a ${animal.nombre} en la página y me interesa adoptarlo/a. ¿Me pueden dar más información?\n${window.location.href}`}
+                mensaje={`Hola! Vi a ${animal.nombre} en la página y me interesa adoptar${loLa(animal)}. ¿Me pueden dar más información?\n${window.location.href}`}
                 className="flex-1"
               >
                 Quiero adoptar a {animal.nombre}

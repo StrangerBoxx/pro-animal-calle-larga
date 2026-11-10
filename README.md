@@ -26,11 +26,15 @@ src/
   models/animal.js         Forma de un animal, especies, etiquetas y salud
   data/animalsExample.js   Animales de ejemplo (solo se ven con npm run dev)
   data/faq.js              Preguntas frecuentes de adopción
-  data/nosotros.js         Quiénes somos: visión, pilares, fundadoras, colaboradores
-  data/donaciones.js       Aportes mensuales (Virtualpos)
-  controllers/useAnimals.js  Carga los animales (aquí se conectará la base de datos)
+  data/about.js            Quiénes somos: visión, pilares, fundadoras, colaboradores
+  data/donations.js        Aportes mensuales (Virtualpos)
+  services/animalService.js  Guarda y lee los animales (hoy: modo de prueba en el navegador)
+  controllers/useAnimals.js  Carga los animales y expone las acciones del panel
+  controllers/useAuth.js     Sesión del panel (hoy: simulada)
   views/
     pages/Home.jsx         Página principal
+    pages/AdminPage.jsx    Panel de administración (#/admin, solo con npm run dev por ahora)
+    admin/                 Pantallas del panel: lista, formulario, fotos, confirmaciones
     sections/              Portada, Animalitos, Ya adoptados, Nosotros, Preguntas, Cómo ayudar
     components/            Navbar, Footer, tarjetas, ficha, galería, compartir, WhatsApp
 public/hero/               Fotos y videos del carrusel de portada

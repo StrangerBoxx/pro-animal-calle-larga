@@ -12,7 +12,7 @@ const AnimalsSection = ({ animals, status, onSelect }) => {
   const filtros = ['Todos', ...ESPECIES.filter((e) => animals.some((a) => a.especie === e))];
 
   return (
-    <section id="animalsgrid" className="py-20 px-6 container mx-auto">
+    <section id="animalsgrid" className="pt-8 md:pt-10 pb-12 px-6 container mx-auto">
       <div className="text-center mb-10">
         <h2 className="text-3xl font-bold text-gray-800 mb-3">Animalitos en adopción</h2>
         <p className="text-gray-500">Toca uno para conocer su historia y escribirnos</p>

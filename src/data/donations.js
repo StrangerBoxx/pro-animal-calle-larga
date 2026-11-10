@@ -1,6 +1,6 @@
 // Aportes mensuales (suscripción con Virtualpos).
 // Cada opción lleva el nombre de uno de los rescatados más emblemáticos de la agrupación.
-const img = (archivo) => `${import.meta.env.BASE_URL}images/donaciones/${archivo}`;
+const img = (archivo) => `${import.meta.env.BASE_URL}images/donations/${archivo}`;
 const BASE = 'https://suscripcion-pat.virtualpos.cl/agrupacion-pro-animal';
 
 const donacionesMensuales = [

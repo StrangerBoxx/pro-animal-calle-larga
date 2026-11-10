@@ -1,19 +1,56 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Heart } from 'lucide-react';
 
 // Archivos dentro de public/hero. Se muestran en este orden.
 // Acepta videos (.mp4) e imágenes (.jpg, .png, .webp).
 const slideFiles = [
     'dogrun.mp4',
-    'rescate-1.jpg',
-    'rescate-3.jpg',
-    'perritos.mp4',
-    'rescate-2.jpg',
-    'rescate-4.jpg',
-    'granjota.mp4',
+    'rescue-1.jpg',
+    'rescue-3.jpg',
+    'puppies.mp4',
+    'rescue-2.jpg',
+    'rescue-4.jpg',
+    'farm.mp4',
 ];
 
 const SLIDE_MS = 5000;
+
+// Segundo desde el que parten los videos (también al repetirse)
+const VIDEO_INICIO = 1.5;
+
+// Video que parte en VIDEO_INICIO cada vez que aparece, y se pausa mientras está oculto
+const VideoSlide = ({ src, active, className, style }) => {
+    const ref = useRef(null);
+
+    useEffect(() => {
+        const video = ref.current;
+        if (!video) return;
+        if (active) {
+            video.currentTime = VIDEO_INICIO;
+            video.play().catch(() => {});
+        } else {
+            video.pause();
+        }
+    }, [active]);
+
+    const repetir = () => {
+        ref.current.currentTime = VIDEO_INICIO;
+        ref.current.play().catch(() => {});
+    };
+
+    return (
+        <video
+            ref={ref}
+            src={`${src}#t=${VIDEO_INICIO}`}
+            muted
+            playsInline
+            preload="auto"
+            onEnded={repetir}
+            className={className}
+            style={style}
+        />
+    );
+};
 
 const slides = slideFiles.map((file) => ({
     src: `${import.meta.env.BASE_URL}hero/${file}`,
@@ -51,16 +88,13 @@ const HeroCarousel = () => {
                     opacity: active ? 1 : 0,
                     zIndex: active ? 1 : 0,
                 };
-                const className = 'absolute inset-0 w-full h-full object-cover transition-opacity duration-1000';
+                const className = 'absolute inset-0 w-full h-full object-cover transition-opacity duration-500';
 
                 return slide.isVideo ? (
-                    <video
+                    <VideoSlide
                         key={slide.src}
                         src={slide.src}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
+                        active={active}
                         className={className}
                         style={style}
                     />

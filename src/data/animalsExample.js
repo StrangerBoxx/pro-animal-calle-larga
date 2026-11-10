@@ -1,5 +1,6 @@
 // Animales de EJEMPLO para ver el diseño mientras no hay base de datos.
 // Solo se muestran con `npm run dev`; en la página publicada NO aparecen.
+// El panel de prueba (#/admin) parte con estos datos.
 const img = (archivo) => `${import.meta.env.BASE_URL}hero/${archivo}`;
 
 const animalsExample = [
@@ -9,9 +10,10 @@ const animalsExample = [
     especie: 'Perro',
     sexo: 'Hembra',
     edad: 'Cachorro',
+    edadDetalle: '4 meses',
     tamaño: 'Mediano',
     descripcion: 'Animal de ejemplo. Aquí va la historia y el carácter del animalito.',
-    fotos: [img('rescate-3.jpg'), img('rescate-2.jpg')],
+    fotos: [img('rescue-3.jpg'), img('rescue-2.jpg')],
     vacunado: true,
     desparasitado: true,
     estado: 'Disponible',
@@ -24,7 +26,7 @@ const animalsExample = [
     edad: 'Adulto',
     tamaño: 'Grande',
     descripcion: 'Animal de ejemplo. Juguetón, sociable con otros perros.',
-    fotos: [img('rescate-4.jpg')],
+    fotos: [img('rescue-4.jpg')],
     vacunado: true,
     esterilizado: true,
     chip: true,
@@ -38,8 +40,8 @@ const animalsExample = [
     edad: 'Joven',
     tamaño: 'Pequeño',
     descripcion: 'Animal de ejemplo. Tranquila y cariñosa.',
-    fotos: [img('rescate-1.jpg'), img('rescate-2.jpg'), img('rescate-3.jpg')],
-    estado: 'Disponible',
+    fotos: [img('rescue-1.jpg'), img('rescue-2.jpg'), img('rescue-3.jpg')],
+    estado: 'Reservado',
   },
   {
     id: 'rocky',
@@ -48,7 +50,7 @@ const animalsExample = [
     sexo: 'Macho',
     edad: 'Adulto',
     descripcion: 'Ejemplo de animal ya adoptado.',
-    fotos: [img('rescate-2.jpg')],
+    fotos: [img('rescue-2.jpg')],
     estado: 'Adoptado',
   },
 ];

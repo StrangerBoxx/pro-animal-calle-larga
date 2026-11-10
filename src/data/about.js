@@ -1,29 +1,27 @@
 // Contenido de "Quiénes somos" (tomado del sitio anterior de la agrupación)
-const img = (archivo) => `${import.meta.env.BASE_URL}images/nosotros/${archivo}`;
+const img = (archivo) => `${import.meta.env.BASE_URL}images/about/${archivo}`;
 
 export const LEMA = 'Al rescate de los más desprotegidos';
-
-export const VISION =
-  'ser una agrupación comprometida con la comunidad, que proteja los derechos de todos los animales y les dé una vida digna, libre de maltrato y abandono.';
 
 export const PILARES = [
   {
     titulo: 'Rescatamos',
     texto:
       'Durante todo el año, nuestros voluntarios recorren la comuna para rescatar animales que sufren maltrato, abandono o accidentes.',
-    foto: img('rescatamos.jpg'),
+    foto: img('rescue.jpeg'),
+    encuadre: 'center 5%', // foto vertical: mostrar la parte de arriba (la cabeza)
   },
   {
     titulo: 'Rehabilitamos',
     texto:
       'Los llevamos a centros veterinarios, donde reciben el tratamiento que necesitan para recuperarse.',
-    foto: img('rehabilitamos.jpg'),
+    foto: img('rehabilitation.jpg'),
   },
   {
     titulo: 'Buscamos hogar',
     texto:
       'Cuando ya están sanos, hacemos campañas de adopción responsable para encontrarles una familia.',
-    foto: img('buscamos-hogar.jpg'),
+    foto: img('finding-homes.jpg'),
   },
 ];
 

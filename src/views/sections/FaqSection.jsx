@@ -5,7 +5,7 @@ const FaqSection = () => {
   if (faq.length === 0) return null;
 
   return (
-    <section id="faq" className="py-20 px-6">
+    <section id="faq" className="pt-6 md:pt-8 pb-20 px-6">
       <div className="max-w-3xl mx-auto">
         <h2 className="text-3xl font-bold text-gray-800 mb-10 text-center">Preguntas frecuentes</h2>
 

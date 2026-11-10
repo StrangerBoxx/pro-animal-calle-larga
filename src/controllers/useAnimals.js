@@ -1,13 +1,17 @@
-import { useEffect, useState } from 'react';
-import { estaDisponible } from '../models/animal';
-import animalsExample from '../data/animalsExample';
+import { useCallback, useEffect, useState } from 'react';
+import { estaAdoptado, estaDisponible } from '../models/animal';
+import {
+  watchAnimals,
+  createAnimal,
+  updateAnimal,
+  deleteAnimal,
+  uploadPhoto,
+  resetDemo,
+  MODO_PRUEBA,
+} from '../services/animalService';
 
-// Fuente de datos de los animales.
-// Por ahora no hay base de datos: en desarrollo se usan ejemplos y en producción la lista va vacía.
-// Cuando exista la base de datos, solo hay que cambiar esta función.
-const fetchAnimals = async () => (import.meta.env.DEV ? animalsExample : []);
-
-// Controlador: carga los animales y los separa en disponibles y adoptados.
+// Controlador: carga los animales, se actualiza solo cuando cambian
+// y los separa en disponibles (incluye reservados) y adoptados.
 // status: 'cargando' | 'listo' | 'error'
 const useAnimals = () => {
   const [todos, setTodos] = useState([]);
@@ -15,15 +19,17 @@ const useAnimals = () => {
 
   useEffect(() => {
     let activo = true;
-    fetchAnimals()
-      .then((data) => {
+    const dejarDeEscuchar = watchAnimals(
+      (data) => {
         if (!activo) return;
         setTodos(data);
         setStatus('listo');
-      })
-      .catch(() => activo && setStatus('error'));
+      },
+      () => activo && setStatus('error'),
+    );
     return () => {
       activo = false;
+      dejarDeEscuchar();
     };
   }, []);
 
@@ -31,7 +37,25 @@ const useAnimals = () => {
     status,
     todos,
     disponibles: todos.filter(estaDisponible),
-    adoptados: todos.filter((a) => !estaDisponible(a)),
+    adoptados: todos.filter(estaAdoptado),
+  };
+};
+
+// Controlador del panel de administración: lo mismo + las acciones
+export const useAdminAnimals = () => {
+  const datos = useAnimals();
+
+  const cambiarEstado = useCallback((animal, estado) => updateAnimal(animal.id, { estado }), []);
+
+  return {
+    ...datos,
+    crear: createAnimal,
+    actualizar: updateAnimal,
+    eliminar: deleteAnimal,
+    subirFoto: uploadPhoto,
+    restablecer: resetDemo, // null fuera del modo de prueba
+    modoPrueba: MODO_PRUEBA,
+    cambiarEstado,
   };
 };
 

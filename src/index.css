@@ -14,3 +14,13 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-zoom { animation: none; }
 }
+
+/* Al saltar a una sección desde el menú, detenerse justo bajo la barra fija (72px / 84px) */
+section[id] {
+  scroll-margin-top: 72px;
+}
+@media (min-width: 64rem) {
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+}

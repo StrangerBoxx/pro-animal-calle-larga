@@ -1,0 +1,37 @@
+rules_version = '2';
+
+// Reglas de seguridad de Firestore para Pro Animal Calle Larga.
+// Copiar y pegar en: Firebase → Firestore Database → Reglas → Publicar.
+//
+// - Cualquiera puede VER los animales (la página es pública).
+// - Solo los administradores pueden crear, editar o borrar.
+// - Un administrador es un correo de Google verificado que tiene un documento en la colección
+//   "admins" con el correo como ID (ej: admins/tucorreo@gmail.com). Se agregan desde la consola.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function esAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));
+    }
+
+    match /animales/{id} {
+      allow read: if true;
+      allow create, update: if esAdmin()
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 0
+        && request.resource.data.nombre.size() <= 40
+        && request.resource.data.fotos is list
+        && request.resource.data.fotos.size() <= 20;
+      allow delete: if esAdmin();
+    }
+
+    // Cada persona solo puede revisar si ELLA misma es admin. Nadie puede editar la lista desde la página.
+    match /admins/{email} {
+      allow read: if request.auth != null && request.auth.token.email.lower() == email;
+      allow write: if false;
+    }
+  }
+}

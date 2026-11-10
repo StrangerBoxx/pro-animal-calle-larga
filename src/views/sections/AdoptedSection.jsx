@@ -7,7 +7,7 @@ const AdoptedSection = ({ animals, onSelect }) => {
   if (animals.length === 0) return null;
 
   return (
-    <section className="bg-[#f0fdf4] py-20 px-6">
+    <section className="bg-[#f0fdf4] pt-6 md:pt-8 pb-20 px-6">
       <div className="container mx-auto">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold text-gray-800 mb-3">Ya encontraron hogar</h2>

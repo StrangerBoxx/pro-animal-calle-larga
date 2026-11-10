@@ -1,8 +1,8 @@
 import { Heart, HandCoins, Megaphone } from 'lucide-react';
 import { MERCADO_PAGO_URL } from '../../config/site';
 import WhatsAppButton from '../components/WhatsAppButton';
-import donacionesMensuales, { formatoPesos } from '../../data/donaciones';
-import { REDES } from '../components/redes';
+import donacionesMensuales, { formatoPesos } from '../../data/donations';
+import { REDES } from '../components/socialLinks';
 
 const HelpCard = ({ icon, title, children }) => (
   <div className="bg-white rounded-2xl shadow-lg p-6 flex flex-col">
@@ -16,7 +16,7 @@ const HelpCard = ({ icon, title, children }) => (
 
 const HowToHelp = () => {
   return (
-    <section id="contact" className="bg-green-700 py-20 px-6">
+    <section id="contact" className="bg-green-700 pt-8 md:pt-10 pb-20 px-6">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Cómo Ayudar</h2>

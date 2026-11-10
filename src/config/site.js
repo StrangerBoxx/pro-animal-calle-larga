@@ -15,3 +15,17 @@ export const whatsappLink = (mensaje) =>
   WHATSAPP_NUMBER
     ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`
     : null;
+
+// Enlace directo a la ficha de un animal (para compartir en Instagram, WhatsApp, etc.)
+export const enlaceAnimal = (id) => `${window.location.href.split('#')[0]}#/animal/${id}`;
+
+// Copia texto al portapapeles. Devuelve true si se pudo.
+export const copiarTexto = async (texto) => {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch {
+    window.prompt('Copia este enlace:', texto);
+    return false;
+  }
+};
