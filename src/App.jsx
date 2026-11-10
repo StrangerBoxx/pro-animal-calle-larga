@@ -1,21 +1,14 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-
-import HomePage from './pages/Home';
-import LoginPage from './pages/Login';
-import AdminPage from './pages/Admin';
+import { HashRouter, Routes, Route } from 'react-router-dom';
+import HomePage from './views/pages/Home';
 
 function App() {
   return (
-    <BrowserRouter basename="/pro-animal-calle-larga">
+    <HashRouter>
       <Routes>
-        {/* Ruta Home */}
-        <Route path="/" element={<HomePage />} />
-
-        {/* Rutas disponibles */}
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/admin" element={<AdminPage />} />
+        {/* Una sola ruta: la página lee #/animal/<id> para abrir la ficha sin recargarse */}
+        <Route path="*" element={<HomePage />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
