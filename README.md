@@ -18,28 +18,39 @@ npm run lint      # revisar el código
 npm run deploy    # compilar y publicar en GitHub Pages
 ```
 
+## Dos apps en un solo proyecto
+
+| App | Dirección | Código |
+|---|---|---|
+| **Página pública** | https://strangerboxx.github.io/pro-animal-calle-larga/ | `src/public-site/` |
+| **Pro Animal Admin** (PWA instalable) | https://strangerboxx.github.io/pro-animal-calle-larga/admin/ | `src/admin-app/` |
+
+`npm run deploy` publica las dos. Cada animal tiene su propio enlace: `.../#/animal/<id>`.
+
 ## Estructura
 
 ```
+index.html                 Entrada de la página pública
+admin/index.html           Entrada de la app de administración
 src/
-  config/site.js           Contacto: WhatsApp, redes, Mercado Pago
-  models/animal.js         Forma de un animal, especies, etiquetas y salud
-  data/animalsExample.js   Animales de ejemplo (solo se ven con npm run dev)
-  data/faq.js              Preguntas frecuentes de adopción
-  data/about.js            Quiénes somos: visión, pilares, fundadoras, colaboradores
-  data/donations.js        Aportes mensuales (Virtualpos)
-  services/animalService.js  Guarda y lee los animales (hoy: modo de prueba en el navegador)
-  controllers/useAnimals.js  Carga los animales y expone las acciones del panel
-  controllers/useAuth.js     Sesión del panel (hoy: simulada)
-  views/
-    pages/Home.jsx         Página principal
-    pages/AdminPage.jsx    Panel de administración (#/admin, solo con npm run dev por ahora)
-    admin/                 Pantallas del panel: lista, formulario, fotos, confirmaciones
-    sections/              Portada, Animalitos, Ya adoptados, Nosotros, Preguntas, Cómo ayudar
-    components/            Navbar, Footer, tarjetas, ficha, galería, compartir, WhatsApp
-public/hero/               Fotos y videos del carrusel de portada
-public/images/             Logo, fotos de Nosotros y de donaciones
-public/og-image.jpg        Imagen que aparece al compartir el enlace
+  shared/                  Lo que usan las dos apps
+    config/                Contacto, redes, Mercado Pago, Firebase y Cloudinary
+    models/animal.js       Forma de un animal, estados, etiquetas, validación
+    services/              Datos (Firestore), fotos (Cloudinary), modo de prueba local
+    controllers/           useAnimals: carga los animales en tiempo real
+    components/Logo.jsx
+  public-site/             Página pública: secciones, ficha del animal, textos (data/)
+  admin-app/               App de administración: login, lista, formulario, instalar app
+public/
+  hero/                    Fotos y videos de la portada
+  images/                  Fotos de Nosotros, donaciones y la huella
+  admin/                   Manifiesto, service worker e íconos de la app admin
+firestore.rules            Reglas de seguridad (se publican con: npx firebase-tools deploy --only firestore:rules)
 ```
 
-Cada animal tiene su propio enlace: `.../#/animal/<id>`.
+## Servicios (todos gratis)
+
+- **Firebase** (proyecto `proanimal-callelarga`): base de datos Firestore en Santiago y login con Google.
+  Los administradores son los correos en la colección `admins` de Firestore.
+- **Cloudinary** (`kpcs2knc`, preset `proanimal_fotos`): fotos de los animales.
+- **GitHub Pages**: hosting de las dos apps.
