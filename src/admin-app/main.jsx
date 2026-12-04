@@ -1,5 +1,6 @@
 // Punto de entrada de la APP DE ADMINISTRACIÓN (Pro Animal Admin).
-// Se publica en .../pro-animal-calle-larga/admin/ y se instala como app (PWA).
+// Se publica en Firebase Hosting (https://proanimal-callelarga.web.app), separada de la página pública,
+// y se instala como app (PWA).
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../shared/index.css';
@@ -15,6 +16,6 @@ createRoot(document.getElementById('root')).render(
 // en desarrollo interferiría con la recarga automática de Vite.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}admin/sw.js`).catch(() => {});
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {});
   });
 }

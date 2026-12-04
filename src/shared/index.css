@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+/* Dónde buscar clases de Tailwind (necesario porque la app admin compila desde la carpeta admin/) */
+@source '../';
+@source '../../admin/index.html';
+
 
 /* Zoom lento sobre las fotos de la portada */
 @keyframes hero-zoom {

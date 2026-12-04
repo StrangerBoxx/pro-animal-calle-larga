@@ -17,10 +17,13 @@ export const whatsappLink = (mensaje) =>
     : null;
 
 // Enlace directo a la ficha de un animal (para compartir en Instagram, WhatsApp, etc.)
-// Dirección de la página pública (la app de administración vive en .../admin/)
-export const URL_PAGINA = import.meta.env.BASE_URL;
+// Dirección de la página pública. La app de administración vive en otro dominio
+// (Firebase Hosting), así que esta dirección va completa.
+export const URL_PAGINA = import.meta.env.DEV
+  ? 'http://localhost:5173/pro-animal-calle-larga/'
+  : 'https://strangerboxx.github.io/pro-animal-calle-larga/';
 
-export const enlaceAnimal = (id) => `${window.location.origin}${URL_PAGINA}#/animal/${id}`;
+export const enlaceAnimal = (id) => `${URL_PAGINA}#/animal/${id}`;
 
 // Copia texto al portapapeles. Devuelve true si se pudo.
 export const copiarTexto = async (texto) => {

@@ -5,11 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "dev:admin": "vite --config vite.admin.config.js",
+    "build": "npm run build:pagina && npm run build:admin",
+    "build:pagina": "vite build",
+    "build:admin": "vite build --config vite.admin.config.js",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "npm run deploy:pagina && npm run deploy:admin",
+    "deploy:pagina": "vite build && gh-pages -d dist",
+    "deploy:admin": "vite build --config vite.admin.config.js && firebase deploy --only hosting --project proanimal-callelarga"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.17",
